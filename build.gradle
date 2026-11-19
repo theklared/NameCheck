@@ -10,9 +10,14 @@ repositories {
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
 
+	maven { url 'https://maven.wispforest.io/releases/' }
+
+	// since owo 0.13.0, jitpack is required for kdl4j
+	maven { url 'https://jitpack.io' }
+
 	maven {
-		name 'Xander Maven'
-		url 'https://maven.isxander.dev/releases'
+		name = "Terraformers"
+		url = "https://maven.terraformersmc.com/"
 	}
 }
 
@@ -20,19 +25,38 @@ dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	mappings loom.officialMojangMappings()
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	modImplementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
+
+	// owo-lib for configurations
+	annotationProcessor modImplementation("io.wispforest:owo-lib:${project.owo_version}")
+
+	// Mod Menu implementation for testing
+	modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}")
 }
 
 processResources {
-	def version = project.version
-	inputs.property "version", version
+	def props = [
+			version: project.version,
+			java_version: project.java_version,
+			name: project.name,
+			authors: project.authors,
+	        id: project.id,
+			license: project.license,
+			credits: project.credits,
+			description: project.description,
+			source: project.source,
+			minecraft_version: project.minecraft_version,
+			fabric_loader_version: project.fabric_loader_version,
+			fabric_api_version: project.fabric_api_version
+	]
+
+	inputs.properties props
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand props
 	}
 }
 
