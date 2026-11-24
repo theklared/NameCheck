@@ -1,0 +1,52 @@
+{
+  "owo:nested_lang": true,
+  "text.config.nick-detection-config.{}": {
+    "title": "Nick Detection Config",
+
+    "option.{}": {
+      "activationType.{}": {
+        "": "Activation Type",
+        "tooltip": "What event should trigger the name check.\nMessage: When a certain message is sent in chat.\nTAB: When the TAB list changes.",
+        "value.{}": {
+          "message": "Message Sent",
+          "tab": "TAB List Change",
+          "never": "Never"
+        }
+      },
+      "activationMessage": "Activation Message",
+      "activationMessage.tooltip": "What message should activate the name check."
+    },
+
+    "category.outputConfigs": "Output Config",
+    "option.outputConfigs.{}": {
+      "outputFormat": "Output Format",
+      "outputFormat.tooltip": "Format the output strings are returned as.",
+      "fadeout": "Fadeout Time",
+      "fadeout.tooltip": "Seconds until the HUD disappears.\n0 meaning never until overwritten.\nOnly relevant if using HUD output type.",
+      "outputType.{}": {
+        "": "Output Type",
+        "tooltip": "How the output strings are displayed.",
+        "value.{}": {
+          "chat": "Chat Message",
+          "hud": "HUD",
+          "none": "None (Logs)"
+        }
+      }
+    },
+
+    "category.nestedAPIConfigs": "API Config",
+    "option.nestedAPIConfigs.{}": {
+      "apiService.{}": {
+        "": "API Service",
+        "tooltip": "Which API service to fetch names from.\nAuto: Automatically select service based on rate-limits and response time.",
+        "value.{}": {
+          "auto": "Auto",
+          "laby": "Laby.net",
+          "crafty": "Crafty.gg"
+        }
+      },
+      "timeout": "Timeout",
+      "timeout.tooltip": "Seconds until the request is cancelled."
+    }
+  }
+}
