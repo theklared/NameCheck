@@ -5,7 +5,7 @@ import io.wispforest.owo.config.annotation.Modmenu;
 import io.wispforest.owo.config.annotation.Nest;
 import io.wispforest.owo.config.annotation.RangeConstraint;
 
-import static net.mll.namecheck.NickDetection.MOD_ID;
+import static net.mll.namecheck.NameCheck.MOD_ID;
 
 @Modmenu(modId = MOD_ID)
 @Config(name = "nick-detection-config", wrapperName = "NickDetectionConfig")

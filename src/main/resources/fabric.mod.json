@@ -13,7 +13,9 @@
 	"icon": "assets/namecheck/icon.png",
 	"environment": "client",
 	"entrypoints": {
-		"client": [ "net.mll.namecheck.NickDetection" ]
+		"client": [
+			"net.mll.namecheck.NameCheck"
+		]
 	},
 	"depends": {
 		"java": ">=${java_version}",
