@@ -10,4 +10,4 @@ pluginManagement {
 }
 
 // Should match your modid
-rootProject.name = 'nick_detection'
+rootProject.name = 'namecheck'

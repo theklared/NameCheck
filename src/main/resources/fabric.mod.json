@@ -10,10 +10,10 @@
 		"issues": "${source}/issues"
 	},
 	"license": "${license}",
-	"icon": "assets/nick_detection/icon.png",
+	"icon": "assets/namecheck/icon.png",
 	"environment": "client",
 	"entrypoints": {
-		"client": [ "net.mll.nick_detection.NickDetection" ]
+		"client": [ "net.mll.namecheck.NickDetection" ]
 	},
 	"depends": {
 		"java": ">=${java_version}",
