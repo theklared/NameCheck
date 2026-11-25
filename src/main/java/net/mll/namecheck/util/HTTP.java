@@ -35,8 +35,8 @@ public class HTTP {
 		APIService service = CONFIG.nestedAPIConfigs.apiService();
 		String api = switch (service) {
 //			case AUTO -> ""; // TODO
-			case LABY -> Laby.get_api(requestType);
-			case CRAFTY -> Crafty.get_api(requestType);
+			case LABY -> Laby.getAPI(requestType);
+			case CRAFTY -> Crafty.getAPI(requestType);
 			default -> throw new IllegalStateException("Unexpected value: " + service);
 		};
 

@@ -3,7 +3,7 @@ package net.mll.namecheck.service;
 public class Laby {
 	private static final String apiPrefix = "https://laby.net/api/v3/user";
 
-	public static String get_api(RequestType requestType) {
+	public static String getAPI(RequestType requestType) {
 		return switch (requestType) {
 			case UUID -> apiPrefix + "/<input>/uuid";
 			case NAME -> apiPrefix + "/<input>/name";
