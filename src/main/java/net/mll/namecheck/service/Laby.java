@@ -1,4 +1,4 @@
-package net.mll.namecheck.Service;
+package net.mll.namecheck.service;
 
 public class Laby {
 	private static final String apiPrefix = "https://laby.net/api/v3/user";

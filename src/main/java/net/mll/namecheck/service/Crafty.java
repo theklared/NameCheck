@@ -1,4 +1,4 @@
-package net.mll.namecheck.Service;
+package net.mll.namecheck.service;
 
 public class Crafty {
 	private static final String apiPrefix = "https://api.crafty.gg/api/v2";

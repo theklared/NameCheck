@@ -1,4 +1,4 @@
-package net.mll.namecheck.Service;
+package net.mll.namecheck.service;
 
 public enum RequestType {
 	UUID,
