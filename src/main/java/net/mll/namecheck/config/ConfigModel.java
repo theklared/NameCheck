@@ -51,5 +51,8 @@ public class ConfigModel {
 			LABY,
 			CRAFTY
 		}
+
+		public String labyToken = "";
+		public String craftyToken = "";
 	}
 }

@@ -46,7 +46,11 @@
         }
       },
       "timeout": "Timeout",
-      "timeout.tooltip": "Seconds until the request is cancelled."
+      "timeout.tooltip": "Seconds until the request is cancelled.",
+      "labyToken": "Laby.net API Token",
+      "labyToken.tooltip": "Optional personal API token to raise rate-limits with the Laby.net API.",
+      "craftyToken": "Crafty.gg API Token",
+      "craftyToken.tooltip": "Optional personal API token to raise rate-limits and unlock name-history requests with the Crafty.gg API."
     }
   }
 }
