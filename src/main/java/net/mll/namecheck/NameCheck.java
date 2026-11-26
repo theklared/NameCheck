@@ -1,18 +1,20 @@
 package net.mll.namecheck;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
-import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.api.ClientModInitializer;
-
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.SharedSuggestionProvider;
-
+import net.minecraft.network.chat.Component;
 import net.mll.namecheck.config.NickDetectionConfig;
+import net.mll.namecheck.service.Crafty;
+import net.mll.namecheck.service.Laby;
+import net.mll.namecheck.service.Service;
+import net.mll.namecheck.util.Commands;
+import net.mll.namecheck.util.DisplayMethod;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Function;
 
 public class NameCheck implements ClientModInitializer {
 	public static final String MOD_ID = "namecheck";
@@ -21,39 +23,38 @@ public class NameCheck implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		ClientCommandRegistrationCallback.EVENT.register((dispatcher, commandBuildContext) -> {
-			dispatcher.register(
-				ClientCommandManager.literal("namecheck")
-					.then(ClientCommandManager.literal("fetch_uuid")
-						.then(ClientCommandManager.argument("name", StringArgumentType.word())
-						.suggests((context, builder) -> SharedSuggestionProvider.suggest(context.getSource().getOnlinePlayerNames(), builder))
-						.executes(NameCheck::fetch_uuid)))
-
-					.then(ClientCommandManager.literal("fetch_name")
-						.then(ClientCommandManager.argument("uuid", StringArgumentType.word())
-						.executes(NameCheck::fetch_name)))
-
-
-					.then(ClientCommandManager.literal("fetch_history")
-						.then(ClientCommandManager.argument("name", StringArgumentType.word())
-						.suggests((context, builder) -> SharedSuggestionProvider.suggest(context.getSource().getOnlinePlayerNames(), builder))
-						.executes(NameCheck::fetch_history)))
-			);
-		});
+		ClientCommandRegistrationCallback.EVENT.register(Commands::register);
 	}
 
-	private static int fetch_uuid(CommandContext<FabricClientCommandSource> context) {
-		String name = StringArgumentType.getString(context, "name");
+	private static Service getService() {
+		return switch(CONFIG.nestedAPIConfigs.apiService()) {
+			case AUTO, LABY -> new Laby();
+			case CRAFTY -> new Crafty();
+		};
+	}
+
+	private static <T> int run(CompletableFuture<T> future, Function<T, Component> formatter) {
+		future.thenAccept(result -> DisplayMethod.displayOutput(formatter.apply(result)))
+			.exceptionally(t -> {
+				DisplayMethod.displayOutput(Component.literal("Lookup failed: " + t.getMessage()));
+				return null;
+			});
+
 		return Command.SINGLE_SUCCESS;
 	}
 
-	private static int fetch_name(CommandContext<FabricClientCommandSource> context) {
-		String uuid = StringArgumentType.getString(context, "uuid");
-		return Command.SINGLE_SUCCESS;
+	public static int fetchUUID(String name) {
+		Service service = getService();
+		return run(service.fetchUUID(name), DisplayMethod::formatFromString);
 	}
 
-	private static int fetch_history(CommandContext<FabricClientCommandSource> context) {
-		String name = StringArgumentType.getString(context, "name");
-		return Command.SINGLE_SUCCESS;
+	public static int fetchName(String uuid) {
+		Service service = getService();
+		return run(service.fetchName(uuid), DisplayMethod::formatFromString);
+	}
+
+	public static int fetchHistory(String identifier) {
+		Service service = getService();
+		return run(service.fetchHistory(identifier), DisplayMethod::formatFromList);
 	}
 }

@@ -1,9 +1,5 @@
 package net.mll.namecheck.util;
 
-import net.mll.namecheck.service.Crafty;
-import net.mll.namecheck.service.Laby;
-import net.mll.namecheck.service.RequestType;
-
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -11,7 +7,6 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 
-import static net.mll.namecheck.config.ConfigModel.API.APIService;
 import static net.mll.namecheck.NameCheck.CONFIG;
 
 public class HTTP {
@@ -28,18 +23,11 @@ public class HTTP {
 			.GET()
 			.build();
 
-		return client.sendAsync(request, HttpResponse.BodyHandlers.ofString()).thenApply(HttpResponse::body);
-	}
-
-	public static URI urlBuilder(String query, RequestType requestType) {
-		APIService service = CONFIG.nestedAPIConfigs.apiService();
-		String api = switch (service) {
-//			case AUTO -> ""; // TODO
-			case LABY -> Laby.getAPI(requestType);
-			case CRAFTY -> Crafty.getAPI(requestType);
-			default -> throw new IllegalStateException("Unexpected value: " + service);
-		};
-
-		return URI.create(api.replace("<input>", query));
+		return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+			.thenApply(response -> {
+				if (response.statusCode() != 200)
+					throw new RuntimeException("HTTP " + response.statusCode());
+				return response.body();
+			});
 	}
 }
