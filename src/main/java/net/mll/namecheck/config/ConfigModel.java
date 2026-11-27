@@ -4,6 +4,7 @@ import io.wispforest.owo.config.annotation.Config;
 import io.wispforest.owo.config.annotation.Modmenu;
 import io.wispforest.owo.config.annotation.Nest;
 import io.wispforest.owo.config.annotation.RangeConstraint;
+import net.mll.namecheck.service.APIService;
 
 import static net.mll.namecheck.NameCheck.MOD_ID;
 
@@ -44,13 +45,6 @@ public class ConfigModel {
 
 		@RangeConstraint(min = 1, max = 60)
 		public int timeout = 10;
-
-		// TODO: custom service
-		public enum APIService {
-			AUTO,
-			LABY,
-			CRAFTY
-		}
 
 		public String labyToken = "";
 		public String craftyToken = "";

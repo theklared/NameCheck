@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.network.chat.Component;
+import net.mll.namecheck.config.ConfigModel;
 import net.mll.namecheck.config.NickDetectionConfig;
 import net.mll.namecheck.service.Crafty;
 import net.mll.namecheck.service.Laby;
@@ -27,10 +28,7 @@ public class NameCheck implements ClientModInitializer {
 	}
 
 	private static Service getService() {
-		return switch(CONFIG.nestedAPIConfigs.apiService()) {
-			case AUTO, LABY -> new Laby();
-			case CRAFTY -> new Crafty();
-		};
+		return CONFIG.nestedAPIConfigs.apiService().getService();
 	}
 
 	private static <T> int run(CompletableFuture<T> future, Function<T, Component> formatter) {
@@ -44,17 +42,14 @@ public class NameCheck implements ClientModInitializer {
 	}
 
 	public static int fetchUUID(String name) {
-		Service service = getService();
-		return run(service.fetchUUID(name), DisplayMethod::formatFromString);
+		return run(getService().fetchUUID(name), DisplayMethod::formatFromString);
 	}
 
 	public static int fetchName(String uuid) {
-		Service service = getService();
-		return run(service.fetchName(uuid), DisplayMethod::formatFromString);
+		return run(getService().fetchName(uuid), DisplayMethod::formatFromString);
 	}
 
 	public static int fetchHistory(String identifier) {
-		Service service = getService();
-		return run(service.fetchHistory(identifier), DisplayMethod::formatFromList);
+		return run(getService().fetchHistory(identifier), DisplayMethod::formatFromList);
 	}
 }
