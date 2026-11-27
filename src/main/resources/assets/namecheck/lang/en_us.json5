@@ -1,7 +1,7 @@
 {
   "owo:nested_lang": true,
   "text.config.nick-detection-config.{}": {
-    "title": "Nick Detection Config",
+    "title": "NameCheck Config",
 
     "option.{}": {
       "activationType.{}": {
