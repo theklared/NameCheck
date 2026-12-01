@@ -12,12 +12,6 @@ import java.util.concurrent.CompletableFuture;
 public class Crafty implements Service {
 	private static final String route = "https://api.crafty.gg/api/v2";
 
-	//		return switch (requestType) {
-//			case UUID -> apiPrefix + "/<input>/uuid"; // uuid
-//			case NAME -> apiPrefix + "/players"; // + data. list, "data": [{ name: uuid }]
-//			case HISTORY -> apiPrefix + "/<input>/name-history"; // + token. "data": [{ "username": "", "hidden": bool }]
-//		};
-
 	@Override
 	public CompletableFuture<String> fetchUUID(String name) {
 		URI uri = URI.create(route + "/" + name + "uuid");
