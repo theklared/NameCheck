@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public interface Service {
-	CompletableFuture<String> fetchUUID(String name);
-	CompletableFuture<String> fetchName(String uuid);
-	CompletableFuture<List<String>> fetchHistory(String identifier);
+	CompletableFuture<APIResult> fetchUUID(String name);
+	CompletableFuture<APIResult> fetchName(String uuid);
+	CompletableFuture<List<APIResult>> fetchHistory(String identifier);
 }
