@@ -1,3 +1,9 @@
 package net.mll.namecheck.service;
 
-public record APIResult(String identifier, String timestamp) { }
+import org.jetbrains.annotations.Nullable;
+
+public record APIResult(
+	@Nullable String uuid,
+	@Nullable String name,
+	@Nullable String timestamp
+) { }
