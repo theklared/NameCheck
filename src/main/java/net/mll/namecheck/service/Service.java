@@ -1,14 +1,38 @@
 package net.mll.namecheck.service;
 
 import com.google.gson.JsonObject;
+import net.mll.namecheck.cache.NameHistory;
+import net.mll.namecheck.cache.Profile;
+import org.jspecify.annotations.Nullable;
 
-import java.util.List;
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeParseException;
 import java.util.concurrent.CompletableFuture;
 
 public interface Service {
-	CompletableFuture<APIResult> fetchUUID(String name);
-	CompletableFuture<APIResult> fetchName(String uuid);
-	CompletableFuture<List<APIResult>> fetchHistory(String identifier);
+	CompletableFuture<Profile> fetchUUID(String name);
+	CompletableFuture<Profile> fetchName(String uuid);
+	CompletableFuture<NameHistory> fetchHistory(String uuid);
+
+	default @Nullable Instant parseInstant(JsonObject object, String item) {
+		if (!object.has(item))
+			return null;
+
+		String timestamp = object.get(item).getAsString();
+		if (timestamp == null || timestamp.isEmpty())
+			return null;
+
+		// Thank you, Stack Overflow user from 11 years ago but wtf is this
+		try { return Instant.parse(timestamp); }
+		catch (DateTimeParseException e) {
+			try { return OffsetDateTime.parse(timestamp).toInstant(); }
+			catch (DateTimeParseException e2) {
+				try { return Instant.ofEpochSecond(Long.parseLong(timestamp)); }
+				catch (DateTimeParseException e3) { return null; }
+			}
+		}
+	}
 
 	default String replaceHidden(JsonObject object, String item) {
 		return (object.has("hidden") || object.has("deleted")) ? "[hidden]" : object.get(item).getAsString();

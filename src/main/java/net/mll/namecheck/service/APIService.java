@@ -6,6 +6,7 @@ public enum APIService {
 	LABY(new Laby()),
 	CRAFTY(new Crafty());
 	// TODO: custom api
+	// TODO: mojang api :sob:
 
 	private final Service service;
 

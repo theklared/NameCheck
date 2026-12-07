@@ -3,11 +3,14 @@ package net.mll.namecheck.service;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.mll.namecheck.cache.NameHistory;
+import net.mll.namecheck.cache.Profile;
 import net.mll.namecheck.util.HTTP;
 
 import java.net.URI;
+import java.time.Instant;
 import java.util.List;
-import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 public class Crafty implements Service {
@@ -36,29 +39,28 @@ public class Crafty implements Service {
 //	}
 
 	@Override
-	public CompletableFuture<APIResult> fetchUUID(String name) {
+	public CompletableFuture<Profile> fetchUUID(String name) {
 		URI uri = URI.create(route);
 		return HTTP.post(uri, List.of(name)).thenApply(body -> {
 			JsonObject root = JsonParser.parseString(body).getAsJsonObject();
 			if (!root.get("success").getAsBoolean())
 				throw new RuntimeException("Crafty API reported failure: " + body);
 
-			Map.Entry<String, JsonElement> entry = root.getAsJsonObject("data").entrySet().iterator().next();
-			return new APIResult(
-				entry.getKey(),
-				entry.getValue().getAsString(),
+			return new Profile(
+				UUID.fromString(root.get("data").getAsJsonObject().get("uuid").getAsString()),
+				name,
 				null
 			);
 		});
 	}
 
 	@Override
-	public CompletableFuture<APIResult> fetchName(String uuid) {
+	public CompletableFuture<Profile> fetchName(String uuid) {
 		URI uri = URI.create(route + "/" + uuid + "uuid");
 		return HTTP.get(uri).thenApply(body -> {
 			JsonObject parsed = JsonParser.parseString(body).getAsJsonObject();
-			return new APIResult(
-				uuid,
+			return new Profile(
+				UUID.fromString(uuid),
 				parsed.get("name").getAsString(),
 				null
 			);
@@ -66,22 +68,23 @@ public class Crafty implements Service {
 	}
 
 	@Override
-	public CompletableFuture<List<APIResult>> fetchHistory(String identifier) {
-		URI uri = URI.create(route + "/" + identifier + "name-history");
+	public CompletableFuture<NameHistory> fetchHistory(String uuid) {
+		URI uri = URI.create(route + "/" + uuid + "/" + "name-history");
 		return HTTP.get(uri).thenApply(body -> {
 			JsonObject root = JsonParser.parseString(body).getAsJsonObject();
 			if (!root.get("success").getAsBoolean())
 				throw new RuntimeException("Crafty API reported failure: " + body);
 
-			return root.getAsJsonArray("data")
+			List<NameHistory.Entry> entries = root.getAsJsonArray("data")
 				.asList().stream()
 				.map(JsonElement::getAsJsonObject)
-				.map(e -> new APIResult(
-					null, // TODO: add uuid from identifier for caching
+				.map(e -> new NameHistory.Entry(
 					replaceHidden(e, "name"),
-					e.get("changed_at").isJsonNull() ? null : e.get("changed_at").getAsString()
+					Instant.parse(e, "changed_at")
 				))
 				.toList();
+
+			return new NameHistory(UUID.fromString(uuid), entries);
 		});
 	}
 }
