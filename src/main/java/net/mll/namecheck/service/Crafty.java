@@ -80,7 +80,7 @@ public class Crafty implements Service {
 				.map(JsonElement::getAsJsonObject)
 				.map(e -> new NameHistory.Entry(
 					replaceHidden(e, "name"),
-					Instant.parse(e, "changed_at")
+					parseInstant(e, "changed_at")
 				))
 				.toList();
 
