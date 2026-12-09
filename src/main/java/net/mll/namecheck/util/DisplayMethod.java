@@ -6,20 +6,21 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.util.Tuple;
 import net.mll.namecheck.NameCheck;
-import net.mll.namecheck.service.APIResult;
 
+import java.text.Format;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 
 public class DisplayMethod {
-	private static final Map<Character, Function<APIResult, String>> PLACEHOLDERS = Map.of(
-		'n', APIResult::name,
-		'u', APIResult::uuid,
-		't', APIResult::timestamp
+	private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").withZone(ZoneId.systemDefault());
+	private static final Map<Character, Function<FormatContext, String>> PLACEHOLDERS = Map.of(
+		'n', c -> c.name() != null ? c.name() : "",
+		'u', c -> c.uuid() != null ? c.uuid().toString() : "",
+		't', c -> c.changedAt() != null ? TIME.format(c.changedAt()) : ""
 	);
 
 	private static void flush(MutableComponent output, StringBuilder builder, Style style) {
@@ -39,7 +40,7 @@ public class DisplayMethod {
 	}
 
 	// TODO: move into library in the future maybe
-	public static Component formatFromString(APIResult output) {
+	public static Component formatFromString(FormatContext output) {
 		MutableComponent result = Component.empty();
 		StringBuilder builder = new StringBuilder();
 		Style style = Style.EMPTY;
@@ -59,7 +60,7 @@ public class DisplayMethod {
 				continue;
 			}
 
-			Function<APIResult, String> resolver = c == '%' ? PLACEHOLDERS.get(next) : null;
+			Function<FormatContext, String> resolver = c == '%' ? PLACEHOLDERS.get(next) : null;
 			if (resolver != null) {
 				builder.append(resolver.apply(output));
 				i++;
@@ -73,7 +74,7 @@ public class DisplayMethod {
 		return result;
 	}
 
-	public static Component formatFromList(List<APIResult> output) {
+	public static Component formatFromList(List<FormatContext> output) {
 		return ComponentUtils.formatList(
 			output,
 			Component.literal("\n"),

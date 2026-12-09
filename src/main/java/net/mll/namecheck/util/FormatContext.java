@@ -1,0 +1,18 @@
+package net.mll.namecheck.util;
+
+import net.mll.namecheck.cache.NameHistory;
+import net.mll.namecheck.cache.Profile;
+import org.jetbrains.annotations.Nullable;
+
+import java.time.Instant;
+import java.util.UUID;
+
+public record FormatContext(@Nullable UUID uuid, @Nullable String name, @Nullable Instant changedAt) {
+	public static FormatContext of(Profile p) {
+		return new FormatContext(p.uuid(), p.name(), p.changedAt());
+	}
+
+	public static FormatContext of(UUID uuid, NameHistory.Entry e) {
+		return new FormatContext(uuid, e.name(), e.changedAt());
+	}
+}
