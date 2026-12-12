@@ -9,7 +9,7 @@ import net.mll.namecheck.service.APIService;
 import static net.mll.namecheck.NameCheck.MOD_ID;
 
 @Modmenu(modId = MOD_ID)
-@Config(name = "nick-detection-config", wrapperName = "NickDetectionConfig")
+@Config(name = "namecheck-config", wrapperName = "NameCheckConfig")
 public class ConfigModel {
 	public ActivationType activationType = ActivationType.TAB;
 	public String activationMessage = "%p joined the game"; // TODO: change to list?
