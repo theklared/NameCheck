@@ -1,4 +1,4 @@
-package net.mll.namecheck.util;
+package net.mll.namecheck.display;
 
 import net.mll.namecheck.cache.NameHistory;
 import net.mll.namecheck.cache.Profile;

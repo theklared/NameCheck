@@ -5,10 +5,8 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.mll.namecheck.cache.NameHistory;
 import net.mll.namecheck.cache.Profile;
-import net.mll.namecheck.util.HTTP;
 
 import java.net.URI;
-import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;

@@ -3,10 +3,8 @@ package net.mll.namecheck.service;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import net.mll.namecheck.NameCheck;
 import net.mll.namecheck.cache.NameHistory;
 import net.mll.namecheck.cache.Profile;
-import net.mll.namecheck.util.HTTP;
 
 import java.net.URI;
 import java.util.List;

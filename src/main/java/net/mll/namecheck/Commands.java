@@ -1,4 +1,4 @@
-package net.mll.namecheck.util;
+package net.mll.namecheck;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -8,6 +8,8 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.SharedSuggestionProvider;
+import net.mll.namecheck.display.DisplayMethod;
+import net.mll.namecheck.display.FormatContext;
 
 import java.util.UUID;
 

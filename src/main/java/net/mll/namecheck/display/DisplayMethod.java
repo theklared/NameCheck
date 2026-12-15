@@ -1,4 +1,4 @@
-package net.mll.namecheck.util;
+package net.mll.namecheck.display;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -8,7 +8,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.mll.namecheck.NameCheck;
 
-import java.text.Format;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;

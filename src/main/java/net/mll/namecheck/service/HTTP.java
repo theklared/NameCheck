@@ -1,4 +1,4 @@
-package net.mll.namecheck.util;
+package net.mll.namecheck.service;
 
 import com.google.gson.Gson;
 

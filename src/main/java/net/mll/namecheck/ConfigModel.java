@@ -1,4 +1,4 @@
-package net.mll.namecheck.config;
+package net.mll.namecheck;
 
 import io.wispforest.owo.config.annotation.Config;
 import io.wispforest.owo.config.annotation.Modmenu;

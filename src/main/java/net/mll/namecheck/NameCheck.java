@@ -6,9 +6,8 @@ import net.mll.namecheck.cache.CachedLookup;
 import net.mll.namecheck.cache.NameCache;
 import net.mll.namecheck.cache.NameHistory;
 import net.mll.namecheck.cache.Profile;
-import net.mll.namecheck.config.NameCheckConfig;
+import net.mll.namecheck.NameCheckConfig;
 import net.mll.namecheck.service.Service;
-import net.mll.namecheck.util.Commands;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
