@@ -1,5 +1,6 @@
 package net.mll.namecheck.service;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.mll.namecheck.cache.NameHistory;
 import net.mll.namecheck.cache.Profile;
@@ -16,10 +17,11 @@ public interface Service {
 	CompletableFuture<NameHistory> fetchHistory(String uuid);
 
 	default @Nullable Instant parseInstant(JsonObject object, String item) {
-		if (!object.has(item))
+		JsonElement element = object.get(item);
+		if (element == null || element.isJsonNull())
 			return null;
 
-		String timestamp = object.get(item).getAsString();
+		String timestamp = element.getAsString();
 		if (timestamp == null || timestamp.isEmpty())
 			return null;
 
@@ -29,7 +31,7 @@ public interface Service {
 			try { return OffsetDateTime.parse(timestamp).toInstant(); }
 			catch (DateTimeParseException e2) {
 				try { return Instant.ofEpochSecond(Long.parseLong(timestamp)); }
-				catch (DateTimeParseException e3) { return null; }
+				catch (NumberFormatException e3) { return null; }
 			}
 		}
 	}
