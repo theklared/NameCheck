@@ -9,6 +9,8 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.SharedSuggestionProvider;
 
+import java.util.UUID;
+
 import static net.mll.namecheck.NameCheck.*;
 
 public class Commands {
@@ -33,16 +35,19 @@ public class Commands {
 
 	private static int fetchUUIDCommand(CommandContext<FabricClientCommandSource> context) {
 		String name = StringArgumentType.getString(context, "name");
-		return fetchUUID(name);
+		resolveProfileByName(name).thenAccept(profile -> DisplayMethod.displayOutput(DisplayMethod.formatFromString(FormatContext.of(profile))));
+		return Command.SINGLE_SUCCESS;
 	}
 
 	private static int fetchNameCommand(CommandContext<FabricClientCommandSource> context) {
 		String uuid = StringArgumentType.getString(context, "uuid");
-		return fetchName(uuid);
+		resolveProfileByUUID(UUID.fromString(uuid)).thenAccept(profile -> DisplayMethod.displayOutput(DisplayMethod.formatFromString(FormatContext.of(profile))));
+		return Command.SINGLE_SUCCESS;
 	}
 
 	private static int fetchHistoryCommand(CommandContext<FabricClientCommandSource> context) {
 		String identifier = StringArgumentType.getString(context, "name_or_uuid");
-		return fetchHistory(identifier);
+		resolveNameHistory(identifier).thenAccept(history -> DisplayMethod.displayOutput(DisplayMethod.formatFromList(FormatContext.of(history))));
+		return Command.SINGLE_SUCCESS;
 	}
 }
