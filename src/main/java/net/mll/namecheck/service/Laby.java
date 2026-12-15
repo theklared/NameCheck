@@ -9,7 +9,6 @@ import net.mll.namecheck.cache.Profile;
 import net.mll.namecheck.util.HTTP;
 
 import java.net.URI;
-import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -20,7 +19,6 @@ public class Laby implements Service {
 	@Override
 	public CompletableFuture<Profile> fetchUUID(String name) {
 		URI uri = URI.create(route + "/" + name + "/" + "uuid");
-		NameCheck.LOGGER.info(uri.toString());
 		return HTTP.get(uri).thenApply(body -> {
 			JsonObject parsed = JsonParser.parseString(body).getAsJsonObject();
 			return new Profile(
@@ -34,7 +32,6 @@ public class Laby implements Service {
 	@Override
 	public CompletableFuture<Profile> fetchName(String uuid) {
 		URI uri = URI.create(route + "/" + uuid + "/" + "names");
-		NameCheck.LOGGER.info(uri.toString());
 		return HTTP.get(uri).thenApply(body -> {
 			JsonObject parsed = JsonParser.parseString(body).getAsJsonArray().asList().getLast().getAsJsonObject();
 			return new Profile(
