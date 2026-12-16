@@ -21,7 +21,7 @@ public class Resolvers {
 			case 'o' -> ctx.output();
 			case 'u' -> String.valueOf(ctx.uuid());
 			case 'n' -> ctx.name();
-			case 't' -> String.valueOf(ctx.changedAt());
+			case 't' -> ctx.changedAt() != null ? TIME.format(ctx.changedAt()) : null;
 			default -> null;
 		};
 	}
