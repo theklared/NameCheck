@@ -1,6 +1,6 @@
 {
   "owo:nested_lang": true,
-  "text.config.nick-detection-config.{}": {
+  "text.config.namecheck-config.{}": {
     "title": "NameCheck Config",
 
     "option.{}": {
@@ -19,6 +19,9 @@
 
     "category.outputConfigs": "Output Config",
     "option.outputConfigs.{}": {
+      "uuidHeaderFormat": "Fetched UUID Header Format",
+      "nameHeaderFormat": "Fetched Name Header Format",
+      "historyHeaderFormat": "Fetched History Header Format",
       "outputFormat": "Output Format",
       "outputFormat.tooltip": "Format the output strings are returned as.",
       "fadeout": "Fadeout Time",
