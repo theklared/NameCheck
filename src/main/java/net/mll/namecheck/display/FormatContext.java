@@ -8,12 +8,12 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
-public record FormatContext(@Nullable UUID uuid, @Nullable String name, @Nullable Instant changedAt) {
-	public static FormatContext of(Profile p) {
-		return new FormatContext(p.uuid(), p.name(), p.changedAt());
+public record FormatContext(@Nullable UUID uuid, @Nullable String name, @Nullable Instant changedAt, LookupType type) {
+	public static FormatContext of(Profile p, LookupType type) {
+		return new FormatContext(p.uuid(), p.name(), p.changedAt(), type);
 	}
 	public static FormatContext of(UUID uuid, NameHistory.Entry e) {
-		return new FormatContext(uuid, e.name(), e.changedAt());
+		return new FormatContext(uuid, e.name(), e.changedAt(), LookupType.HISTORY);
 	}
 	public static List<FormatContext> of(NameHistory history) {
 		return history.entries().stream()
@@ -21,4 +21,10 @@ public record FormatContext(@Nullable UUID uuid, @Nullable String name, @Nullabl
 			.toList();
 	}
 
+	public String output() {
+		return switch (type) {
+			case UUID -> uuid != null ? uuid.toString() : "";
+			case NAME, HISTORY -> name != null ? name : "";
+		};
+	}
 }

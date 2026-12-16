@@ -24,7 +24,10 @@ public class ConfigModel {
 	public Output outputConfigs = new Output();
 
 	public static class Output {
-		public String outputFormat = "&8- &f%n &e%t"; // temp
+		public String uuidHeaderFormat = "&fUUID for &l%n";
+		public String nameHeaderFormat = "&fName for &l%u";
+		public String historyHeaderFormat = "&fName History for &l%n";
+		public String outputFormat = "&7> &f%o &7(%t)";
 		public OutputType outputType = OutputType.CHAT;
 
 		@RangeConstraint(min = 0, max = 60)
