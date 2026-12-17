@@ -1,9 +1,6 @@
 package net.mll.namecheck;
 
-import io.wispforest.owo.config.annotation.Config;
-import io.wispforest.owo.config.annotation.Modmenu;
-import io.wispforest.owo.config.annotation.Nest;
-import io.wispforest.owo.config.annotation.RangeConstraint;
+import io.wispforest.owo.config.annotation.*;
 import net.mll.namecheck.service.APIService;
 
 import static net.mll.namecheck.NameCheck.MOD_ID;
@@ -27,6 +24,9 @@ public class ConfigModel {
 		public String uuidHeaderFormat = "&fUUID for &l%n";
 		public String nameHeaderFormat = "&fName for &l%u";
 		public String historyHeaderFormat = "&fName History for &l%n";
+
+		@Hook
+		public String timeFormat  = "yyyy-MM-dd HH:mm"; // remember to document
 		public String outputFormat = "&7> &f%o &7(%t)";
 		public OutputType outputType = OutputType.CHAT;
 

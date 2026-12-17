@@ -7,6 +7,7 @@ import net.mll.namecheck.cache.NameCache;
 import net.mll.namecheck.cache.NameHistory;
 import net.mll.namecheck.cache.Profile;
 import net.mll.namecheck.NameCheckConfig;
+import net.mll.namecheck.display.Resolvers;
 import net.mll.namecheck.service.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,6 +24,7 @@ public class NameCheck implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ClientCommandRegistrationCallback.EVENT.register(Commands::register);
+		CONFIG.outputConfigs.subscribeToTimeFormat(Resolvers::updateTimeFormat);
 	}
 
 	private static Service getService() {

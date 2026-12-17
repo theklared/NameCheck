@@ -22,6 +22,8 @@
       "uuidHeaderFormat": "Fetched UUID Header Format",
       "nameHeaderFormat": "Fetched Name Header Format",
       "historyHeaderFormat": "Fetched History Header Format",
+      "timeFormat": "Date & Time Format",
+      "timeFormat.tooltip": "Format the datetime is displayed as. Refer to the docs for editing.",
       "outputFormat": "Output Format",
       "outputFormat.tooltip": "Format the output strings are returned as.",
       "fadeout": "Fadeout Time",
