@@ -1,5 +1,6 @@
 package net.mll.namecheck.service;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -44,8 +45,12 @@ public class Crafty implements Service {
 			if (!root.get("success").getAsBoolean())
 				throw new RuntimeException("Crafty API reported failure: " + body);
 
+			JsonArray entries = root.get("data").getAsJsonArray();
+			if (entries.isEmpty())
+				return null;
+
 			return new Profile(
-				UUID.fromString(root.get("data").getAsJsonObject().get("uuid").getAsString()),
+				UUID.fromString(entries.get(0).getAsJsonObject().get(name).getAsString()),
 				name,
 				null
 			);

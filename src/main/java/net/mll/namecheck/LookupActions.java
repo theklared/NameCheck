@@ -50,6 +50,11 @@ public class LookupActions {
 
 	public static void fetchUUID(String name) {
 		PROFILE_BY_NAME.get(name).thenAccept(profile -> {
+			if (profile == null) {
+				DisplayMethod.displayOutput(Component.literal(String.format("No UUID found for '%s'", name)));
+				return;
+			}
+
 			FormatContext ctx = FormatContext.of(profile, LookupType.UUID);
 			Component message = new MessageBuilder()
 				.line(CONFIG.outputConfigs.uuidHeaderFormat(), Resolvers.header(ctx))
@@ -58,8 +63,8 @@ public class LookupActions {
 
 			DisplayMethod.displayOutput(message);
 		}).exceptionally(t -> {
-			LOGGER.warn("Error while fetching UUID", t);
-			DisplayMethod.displayOutput(Component.literal(String.format("No UUID found for '%s'", name)));
+			LOGGER.warn("Error while fetching UUID for '{}'", name, t);
+			DisplayMethod.displayOutput(Component.literal(String.format("Error while fetching UUID for '%s'", name)));
 			return null;
 		});
 	}
@@ -74,7 +79,7 @@ public class LookupActions {
 
 			DisplayMethod.displayOutput(message);
 		}).exceptionally(t -> {
-			LOGGER.warn("Error while fetching name", t);
+			LOGGER.warn("Error while fetching name for '{}'", uuid, t);
 			DisplayMethod.displayOutput(Component.literal(String.format("No name found for '%s'", uuid)));
 			return null;
 		});
@@ -90,7 +95,7 @@ public class LookupActions {
 
 			DisplayMethod.displayOutput(message);
 		}).exceptionally(t -> {
-			LOGGER.warn("Error while fetching history", t);
+			LOGGER.warn("Error while fetching history for '{}'", identifier, t);
 			DisplayMethod.displayOutput(Component.literal(String.format("No history found for '%s'", identifier)));
 			return null;
 		});
