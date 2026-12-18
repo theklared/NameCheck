@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
+import static net.mll.namecheck.NameCheck.CONFIG;
+
 public class Crafty implements Service {
 	private static final String route = "https://api.crafty.gg/api/v2/players";
 
@@ -40,7 +42,7 @@ public class Crafty implements Service {
 	@Override
 	public CompletableFuture<Profile> fetchUUID(String name) {
 		URI uri = URI.create(route);
-		return HTTP.post(uri, List.of(name)).thenApply(body -> {
+		return HTTP.post(uri, CONFIG.nestedAPIConfigs.craftyToken(), List.of(name)).thenApply(body -> {
 			JsonObject root = JsonParser.parseString(body).getAsJsonObject();
 			if (!root.get("success").getAsBoolean())
 				throw new RuntimeException("Crafty API reported failure: " + body);
@@ -60,7 +62,7 @@ public class Crafty implements Service {
 	@Override
 	public CompletableFuture<Profile> fetchName(String uuid) {
 		URI uri = URI.create(route + "/" + uuid + "uuid");
-		return HTTP.get(uri).thenApply(body -> {
+		return HTTP.get(uri, CONFIG.nestedAPIConfigs.craftyToken()).thenApply(body -> {
 			JsonObject parsed = JsonParser.parseString(body).getAsJsonObject();
 			return new Profile(
 				UUID.fromString(uuid),
@@ -73,7 +75,7 @@ public class Crafty implements Service {
 	@Override
 	public CompletableFuture<NameHistory> fetchHistory(String uuid) {
 		URI uri = URI.create(route + "/" + uuid + "/" + "name-history");
-		return HTTP.get(uri).thenApply(body -> {
+		return HTTP.get(uri, CONFIG.nestedAPIConfigs.craftyToken()).thenApply(body -> {
 			JsonObject root = JsonParser.parseString(body).getAsJsonObject();
 			if (!root.get("success").getAsBoolean())
 				throw new RuntimeException("Crafty API reported failure: " + body);

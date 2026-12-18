@@ -1,6 +1,7 @@
 package net.mll.namecheck.service;
 
 import com.google.gson.Gson;
+import org.jetbrains.annotations.Nullable;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -18,14 +19,17 @@ public class HTTP {
 		.connectTimeout(Duration.ofSeconds(CONFIG.nestedAPIConfigs.timeout()))
 		.build();
 
-	public static CompletableFuture<String> get(URI uri) {
-		HttpRequest request = HttpRequest.newBuilder()
+	public static CompletableFuture<String> get(URI uri, @Nullable String token) {
+		HttpRequest.Builder builder = HttpRequest.newBuilder()
 			.uri(uri)
 			.timeout(Duration.ofSeconds(CONFIG.nestedAPIConfigs.timeout()))
 			.header("User-Agent", "theklared/NameCheck")
 			.header("Accept", "application/json")
-			.GET()
-			.build();
+			.GET();
+
+		if (token != null && !token.isBlank())
+			builder.header("Authorization", "Bearer " + token);
+		HttpRequest request = builder.build();
 
 		return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
 			.thenApply(response -> {
@@ -35,15 +39,18 @@ public class HTTP {
 			});
 	}
 
-	public static CompletableFuture<String> post(URI uri, List<String> body) {
-		HttpRequest request = HttpRequest.newBuilder()
+	public static CompletableFuture<String> post(URI uri, @Nullable String token, List<String> body) {
+		HttpRequest.Builder builder = HttpRequest.newBuilder()
 			.uri(uri)
 			.timeout(Duration.ofSeconds(CONFIG.nestedAPIConfigs.timeout()))
 			.header("User-Agent", "theklared/NameCheck")
 			.header("Accept", "application/json")
 			.header("Content-Type", "application/json")
-			.POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(body)))
-			.build();
+			.POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(body)));
+
+		if (token != null && !token.isBlank())
+			builder.header("Authorization", "Bearer " + token);
+		HttpRequest request = builder.build();
 
 		return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
 			.thenApply(response -> {

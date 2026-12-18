@@ -11,13 +11,15 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
+import static net.mll.namecheck.NameCheck.CONFIG;
+
 public class Laby implements Service {
 	private static final String route = "https://laby.net/api/v3/user";
 
 	@Override
 	public CompletableFuture<Profile> fetchUUID(String name) {
 		URI uri = URI.create(route + "/" + name + "/" + "uuid");
-		return HTTP.get(uri).thenApply(body -> {
+		return HTTP.get(uri, CONFIG.nestedAPIConfigs.labyToken()).thenApply(body -> {
 			JsonObject parsed = JsonParser.parseString(body).getAsJsonObject();
 			return new Profile(
 				UUID.fromString(parsed.get("uuid").getAsString()),
@@ -30,7 +32,7 @@ public class Laby implements Service {
 	@Override
 	public CompletableFuture<Profile> fetchName(String uuid) {
 		URI uri = URI.create(route + "/" + uuid + "/" + "names");
-		return HTTP.get(uri).thenApply(body -> {
+		return HTTP.get(uri, CONFIG.nestedAPIConfigs.labyToken()).thenApply(body -> {
 			JsonObject parsed = JsonParser.parseString(body).getAsJsonArray().asList().getLast().getAsJsonObject();
 			return new Profile(
 				UUID.fromString(uuid),
@@ -43,7 +45,7 @@ public class Laby implements Service {
 	@Override
 	public CompletableFuture<NameHistory> fetchHistory(String uuid) {
 		URI uri = URI.create(route + "/" + uuid + "/" + "names");
-		return HTTP.get(uri).thenApply(body -> {
+		return HTTP.get(uri, CONFIG.nestedAPIConfigs.labyToken()).thenApply(body -> {
 			List<NameHistory.Entry> entries = JsonParser.parseString(body).getAsJsonArray()
 				.asList().stream()
 				.map(JsonElement::getAsJsonObject)
