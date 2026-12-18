@@ -8,13 +8,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.network.chat.Component;
-import net.mll.namecheck.display.*;
-
-import java.util.List;
-import java.util.UUID;
-
-import static net.mll.namecheck.NameCheck.*;
+import net.mll.namecheck.LookupActions.*;
 
 public class Commands {
 	public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext commandBuildContext) {
@@ -37,47 +31,17 @@ public class Commands {
 	}
 
 	private static int fetchUUIDCommand(CommandContext<FabricClientCommandSource> context) {
-		String name = StringArgumentType.getString(context, "name");
-		resolveProfileByName(name).thenAccept(profile -> {
-			FormatContext ctx = FormatContext.of(profile, LookupType.UUID);
-			Component message = new MessageBuilder()
-				.line(CONFIG.outputConfigs.uuidHeaderFormat(), Resolvers.header(ctx))
-				.line(CONFIG.outputConfigs.outputFormat(), Resolvers.entry(ctx))
-				.build();
-
-			DisplayMethod.displayOutput(message);
-		});
-
+		LookupActions.fetchUUID(StringArgumentType.getString(context, "name"));
 		return Command.SINGLE_SUCCESS;
 	}
 
 	private static int fetchNameCommand(CommandContext<FabricClientCommandSource> context) {
-		String uuid = StringArgumentType.getString(context, "uuid");
-		resolveProfileByUUID(UUID.fromString(uuid)).thenAccept(profile -> {
-			FormatContext ctx = FormatContext.of(profile, LookupType.NAME);
-			Component message = new MessageBuilder()
-				.line(CONFIG.outputConfigs.nameHeaderFormat(), Resolvers.header(ctx))
-				.line(CONFIG.outputConfigs.outputFormat(), Resolvers.entry(ctx))
-				.build();
-
-			DisplayMethod.displayOutput(message);
-		});
-
+		LookupActions.fetchName(StringArgumentType.getString(context, "uuid"));
 		return Command.SINGLE_SUCCESS;
 	}
 
 	private static int fetchHistoryCommand(CommandContext<FabricClientCommandSource> context) {
-		String identifier = StringArgumentType.getString(context, "name_or_uuid");
-		resolveNameHistory(identifier).thenAccept(history -> {
-			List<FormatContext> ctx = FormatContext.of(history);
-			Component message = new MessageBuilder()
-				.line(CONFIG.outputConfigs.historyHeaderFormat(), Resolvers.header(ctx.getLast()))
-				.each(CONFIG.outputConfigs.outputFormat(), ctx, Resolvers::entry)
-				.build();
-
-			DisplayMethod.displayOutput(message);
-		});
-
+		LookupActions.fetchHistory(StringArgumentType.getString(context, "name_or_uuid"));
 		return Command.SINGLE_SUCCESS;
 	}
 }
