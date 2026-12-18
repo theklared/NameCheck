@@ -1,5 +1,8 @@
 package net.mll.namecheck.cache;
 
+import net.minecraft.network.chat.Component;
+import net.mll.namecheck.display.DisplayMethod;
+
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -48,8 +51,8 @@ public final class CachedLookup<K, V> {
 			else putValue.accept(key, value);
 			return value;
 		}).exceptionally(t -> {
-			// TODO: in-game error logging
-			LOGGER.warn("Lookup by {} failed for {}", label, key, t);
+			LOGGER.warn("Lookup by {} failed for '{}'", label, key, t);
+			DisplayMethod.displayOutput(Component.literal(String.format("Error while fetching %s for '%s'", label, key)));
 			return null;
 		});
 	}

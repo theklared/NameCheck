@@ -62,15 +62,16 @@ public class LookupActions {
 				.build();
 
 			DisplayMethod.displayOutput(message);
-		}).exceptionally(t -> {
-			LOGGER.warn("Error while fetching UUID for '{}'", name, t);
-			DisplayMethod.displayOutput(Component.literal(String.format("Error while fetching UUID for '%s'", name)));
-			return null;
 		});
 	}
 
 	public static void fetchName(String uuid) {
 		PROFILE_BY_UUID.get(UUID.fromString(uuid)).thenAccept(profile -> {
+			if (profile == null) {
+				DisplayMethod.displayOutput(Component.literal(String.format("No name found for '%s'", uuid)));
+				return;
+			}
+
 			FormatContext ctx = FormatContext.of(profile, LookupType.NAME);
 			Component message = new MessageBuilder()
 				.line(CONFIG.outputConfigs.nameHeaderFormat(), Resolvers.header(ctx))
@@ -78,15 +79,16 @@ public class LookupActions {
 				.build();
 
 			DisplayMethod.displayOutput(message);
-		}).exceptionally(t -> {
-			LOGGER.warn("Error while fetching name for '{}'", uuid, t);
-			DisplayMethod.displayOutput(Component.literal(String.format("No name found for '%s'", uuid)));
-			return null;
 		});
 	}
 
 	public static void fetchHistory(String identifier) {
 		resolveNameHistory(identifier).thenAccept(history -> {
+			if (history == null) {
+				DisplayMethod.displayOutput(Component.literal(String.format("No history found for '%s'", identifier)));
+				return;
+			}
+
 			List<FormatContext> ctx = FormatContext.of(history);
 			Component message = new MessageBuilder()
 				.line(CONFIG.outputConfigs.historyHeaderFormat(), Resolvers.header(ctx.getLast()))
@@ -94,10 +96,6 @@ public class LookupActions {
 				.build();
 
 			DisplayMethod.displayOutput(message);
-		}).exceptionally(t -> {
-			LOGGER.warn("Error while fetching history for '{}'", identifier, t);
-			DisplayMethod.displayOutput(Component.literal(String.format("No history found for '%s'", identifier)));
-			return null;
 		});
 	}
 }
