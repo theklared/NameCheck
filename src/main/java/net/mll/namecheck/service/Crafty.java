@@ -9,6 +9,7 @@ import net.mll.namecheck.cache.Profile;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -48,11 +49,11 @@ public class Crafty implements Service {
 				throw new RuntimeException("Crafty API reported failure: " + body);
 
 			JsonArray entries = root.get("data").getAsJsonArray();
-			if (entries.isEmpty())
-				return null;
+			if (entries.isEmpty()) return null;
+			Map.Entry<String, JsonElement> entry = entries.get(0).getAsJsonObject().entrySet().iterator().next();
 
 			return new Profile(
-				UUID.fromString(entries.get(0).getAsJsonObject().get(name).getAsString()),
+				UUID.fromString(entry.getValue().getAsString()),
 				name,
 				null
 			);
