@@ -1,7 +1,11 @@
 package net.mll.namecheck;
 
 import io.wispforest.owo.config.annotation.*;
+import net.mll.namecheck.display.LookupType;
 import net.mll.namecheck.service.APIService;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static net.mll.namecheck.NameCheck.MOD_ID;
 
@@ -9,12 +13,21 @@ import static net.mll.namecheck.NameCheck.MOD_ID;
 @Config(name = "namecheck-config", wrapperName = "NameCheckConfig")
 public class ConfigModel {
 	public ActivationType activationType = ActivationType.TAB;
-	public String activationMessage = "%p joined the game"; // TODO: change to list?
-
 	public enum ActivationType {
 		MESSAGE,
 		TAB,
 		NEVER
+	}
+
+	@Hook
+	public List<String> activationMessages = new ArrayList<>(List.of("%r%p joined the game%*"));
+	public boolean manualActivations = true;
+
+	public ActivationAction actionOnActivation = ActivationAction.NONE;
+	public enum ActivationAction {
+		UUID,
+		HISTORY,
+		NONE
 	}
 
 	@Nest

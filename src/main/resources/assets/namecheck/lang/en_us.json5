@@ -13,8 +13,20 @@
           "never": "Never"
         }
       },
-      "activationMessage": "Activation Message",
-      "activationMessage.tooltip": "What message should activate the name check."
+      "activationMessages": "Activation Messages",
+      "activationMessages.tooltip": "What messages should activate the name check.",
+      "manualActivations": "Manual Activations",
+      "manualActivations.tooltip": "Shows clickable buttons next to the activated message to fetch their UUID/history.",
+
+      "actionOnActivation.{}": {
+        "": "Action On Activation",
+        "tooltip": "What action should trigger on the event activation.",
+        "value.{}": {
+          "uuid": "Fetch UUID",
+          "history": "Fetch Name History",
+          "none": "None"
+        }
+      }
     },
 
     "category.outputConfigs": "Output Config",
